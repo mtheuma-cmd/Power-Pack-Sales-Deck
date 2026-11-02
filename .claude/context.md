@@ -58,8 +58,10 @@ and templates compose design-system components and CSS tokens.
   without the product glow.
 - Tool overview “Explore other tools for” copy links named products to their overview slides
   (11, 14, 17, 20, 23) with a product-coloured underline and no hover glow.
-- Slides kept out of the live sequence live in `archivedSlides`. The deck navigation opens that
-  section with `#section=archive`. Archived slides are omitted from the presentation count and PDF.
+- Slides kept out of the live sequence live in `src/decks/archived-slides.ts`. The local dev server
+  opens that section with `#section=archive`, and the design-system page at `/design-system`.
+  Production builds omit both, so the customer-facing GitHub Pages site does not show those routes
+  or their content. Archived slides are omitted from the presentation count and PDF.
 - Performance figures, unboxed process numbers, and slide subtitles use the shared warm-gold
   text gradient. PDF export uses solid Playson gold for those clipped-text styles. On the proof
   cards, only the metric stays gold; the title and product name stay white and share the same

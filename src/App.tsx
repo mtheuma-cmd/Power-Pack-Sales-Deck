@@ -1,8 +1,23 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { DeckPlayer } from "./deck/DeckPlayer";
 import type { DeckData } from "./deck/schema";
 import { deck } from "./decks/sample-deck";
-import { DesignSystemPage } from "./pages/DesignSystemPage";
+
+const showInternalSections = import.meta.env.DEV;
+
+const archivedSlides = showInternalSections
+  ? (await import("./decks/archived-slides")).archivedSlides
+  : undefined;
+
+const localDeck: DeckData = archivedSlides ? { ...deck, archivedSlides } : deck;
+
+const DesignSystemPage = showInternalSections
+  ? lazy(() =>
+      import("./pages/DesignSystemPage").then((module) => ({
+        default: module.DesignSystemPage,
+      })),
+    )
+  : null;
 
 function usePathname() {
   const [pathname, setPathname] = useState(window.location.pathname);
@@ -50,18 +65,20 @@ function archivedDeck(source: DeckData): DeckData {
 export default function App() {
   const pathname = usePathname();
   const section = useDeckSection();
-  const isDocs = pathname.replace(/\/$/, "").endsWith("design-system");
-  const isArchive = section === "archive";
+  const isDocs =
+    showInternalSections && pathname.replace(/\/$/, "").endsWith("design-system");
+  const isArchive = showInternalSections && section === "archive";
   const activeDeck = useMemo(
-    () => (isArchive ? archivedDeck(deck) : deck),
+    () => (isArchive ? archivedDeck(localDeck) : localDeck),
     [isArchive],
   );
 
   useEffect(() => {
+    if (!showInternalSections) return;
     const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const slideId = params.get("slide");
     if (!slideId || params.get("section") === "archive") return;
-    if (deck.archivedSlides?.some((slide) => slide.id === slideId)) {
+    if (localDeck.archivedSlides?.some((slide) => slide.id === slideId)) {
       params.set("section", "archive");
       window.location.hash = params.toString();
     }
@@ -81,23 +98,33 @@ export default function App() {
           >
             Promo Tools deck
           </a>
-          <a
-            className="app-nav__link"
-            href={isDocs ? `${withBase("/")}#section=archive` : "#section=archive"}
-            aria-current={isArchive ? "page" : undefined}
-          >
-            Archived slides
-          </a>
-          <a
-            className="app-nav__link"
-            href={withBase("/design-system")}
-            aria-current={isDocs ? "page" : undefined}
-          >
-            Design system
-          </a>
+          {showInternalSections && (
+            <>
+              <a
+                className="app-nav__link"
+                href={isDocs ? `${withBase("/")}#section=archive` : "#section=archive"}
+                aria-current={isArchive ? "page" : undefined}
+              >
+                Archived slides
+              </a>
+              <a
+                className="app-nav__link"
+                href={withBase("/design-system")}
+                aria-current={isDocs ? "page" : undefined}
+              >
+                Design system
+              </a>
+            </>
+          )}
         </div>
       </nav>
-      {isDocs ? <DesignSystemPage /> : <DeckPlayer deck={activeDeck} />}
+      {isDocs && DesignSystemPage ? (
+        <Suspense fallback={null}>
+          <DesignSystemPage />
+        </Suspense>
+      ) : (
+        <DeckPlayer deck={activeDeck} />
+      )}
     </>
   );
 }
