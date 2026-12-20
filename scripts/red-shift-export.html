@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Red Shift export</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #191919;
+      }
+      #stage {
+        width: 1920px;
+        height: 1080px;
+      }
+      #stage svg {
+        display: block;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <script>
+      fetch(new URL("red-shift-logo-animated.svg", window.location.href))
+        .then((r) => r.text())
+        .then((svg) => {
+          document.getElementById("stage").innerHTML = svg;
+          window.__rsrReady = true;
+        })
+        .catch((err) => {
+          window.__rsrError = String(err);
+        });
+    </script>
+  </body>
+</html>
