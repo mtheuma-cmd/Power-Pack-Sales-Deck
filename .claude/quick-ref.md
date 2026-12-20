@@ -37,7 +37,10 @@ trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 package-lock.jso
 ## Brand assets
 
 Red Shift Racing overlay and looped logo SVGs live under
-`public/brand-assets/red-shift-racing/`. Use `RedShiftLogoAnimation` from
+`public/brand-assets/red-shift-racing/`. MP4 exports: `red-shift-logo-animation.mp4`
+(3s) and `red-shift-logo-animation-looped.mp4` (9s). Re-render with
+`bash scripts/export-red-shift-mp4.sh` (requires Chrome + ffmpeg; installs
+`puppeteer-core` via npm on first run). Use `RedShiftLogoAnimation` from
 `src/components/RedShiftLogoAnimation.tsx` in decks.
 
 ## Share
