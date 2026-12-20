@@ -34,6 +34,12 @@ trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 package-lock.jso
    scrollable matrix with filters for hiding columns; confirm its last row clears Back to Index.
    The breakpoint is 700px.
 
+## Brand assets
+
+Red Shift Racing overlay and looped logo SVGs live under
+`public/brand-assets/red-shift-racing/`. Use `RedShiftLogoAnimation` from
+`src/components/RedShiftLogoAnimation.tsx` in decks.
+
 ## Share
 
 Push to GitHub and let `.github/workflows/pages.yml` publish GitHub Pages. The live deck URL is
